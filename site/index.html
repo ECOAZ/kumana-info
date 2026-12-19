@@ -26,7 +26,7 @@ nav a:hover,nav a[aria-current]{background:rgba(255,255,255,.16)}
 a:focus-visible,button:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
 .hero{background:var(--sky)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center;padding-block:36px}
-.hero svg{width:100%;height:auto;display:block}
+.hero svg,.heroimg{width:100%;height:auto;display:block;border-radius:16px}
 .tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--line);color:var(--ink)}
 .tag.urgent{background:var(--red);color:#fff}.tag.warn{background:var(--amber);color:#fff}.tag.ai{background:var(--fuji);color:#fff}.tag.pc{background:#2f7d5b;color:#fff}
 .hero h1{font-size:clamp(28px,4.2vw,46px);margin:12px 0}
@@ -71,7 +71,7 @@ dl.g dt{font-weight:700;margin-top:16px;font-family:"M PLUS Rounded 1c",sans-ser
 .page{max-width:860px;margin:0 auto;padding:36px 20px 48px}.page h1{font-size:clamp(26px,4vw,40px);margin-bottom:12px}.page h2{font-size:21px;margin:28px 0 8px}
 .mon{margin-top:24px}.mon h2{font-size:20px;margin-bottom:8px}.mon ul{padding-left:1.2em}
 .sample{font-size:13px;color:var(--sub);margin-top:8px}
-@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero svg{max-width:420px;margin:0 auto}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero svg,.heroimg{max-width:520px;margin:0 auto}}
 </style>
 </head>
 <body>
@@ -210,11 +210,7 @@ const byDate=[...A].sort((x,y)=>y.date.localeCompare(x.date)||(x.lv==="urgent"?-
 const consult=`<div class="consult"><h2>ご相談の窓口</h2><p style="margin:0">ここに書いたのは一般的な情報です。お使いの環境に合わせた対応は、PCホームドクター（有限会社エコアズ）へご相談ください。</p><p style="margin:12px 0 0"><a class="btn" href="#contact">お問い合わせフォームへ</a></p></div>`;
 const FILTERS=[["all","すべて"],...Object.entries(CAT).map(([k,v])=>[k,v[0]]),["biz","会社向け"],["home","個人向け"]];
 const hit=(a,k)=>k==="all"||a.cat===k||(k==="biz"&&a.for.includes("会社"))||(k==="home"&&a.for.includes("個人"));
-const bear=`<svg viewBox="0 0 480 340" role="img" aria-label="青空と富士山">
-<rect width="480" height="340" rx="20" fill="#9fd0f5"/><circle cx="395" cy="70" r="30" fill="#ffe08a"/>
-<path d="M40 260 L200 70 Q215 55 230 70 L400 260Z" fill="#1f4e8c"/><path d="M168 108 L200 70 Q215 55 230 70 L262 108 L240 100 L226 116 L212 98 L196 116 L186 100Z" fill="#fff"/>
-<rect y="250" width="480" height="90" fill="#cfe7d2"/>
-</svg>`;
+const bear=`<img class="heroimg" src="kumana-top.jpg" width="1200" height="670" alt="サーバールームでメモを取るクマーナ">`;
 function home(){
 const top=byDate[0];
 M.innerHTML=`<div class="hero"><div class="wrap"><div>${tag(top)}<h1>${top.title}</h1><p>${top.lead}</p><a class="btn" href="#a-${top.id}">今すぐやることを見る</a><div class="meta" style="margin-top:12px">${fd(top.date)} 更新 ・ ${top.for}</div></div>${bear}</div></div>
