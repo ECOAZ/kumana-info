@@ -170,7 +170,7 @@ body:`<h2>なぜ0件になるのか</h2><p><code>bootrec /scanos</code> は「�
 ${WARN}
 <h2>直し方</h2><p>回復画面の［トラブルシューティング］→［詳細オプション］→［コマンド プロンプト］で進めます。以下の <code>W:</code> は、手順2で見つけたWindowsのドライブ文字に置き換えてください。</p>
 <ol><li><b>BitLockerの鍵を開ける</b>：<pre><code>manage-bde -status
-manage-bde -unlock C: -RecoveryPassword 回復キー48桁</code></pre>「ロック解除」になったら、もう一度 <code>bootrec /scanos</code> を試します。</li>
+manage-bde -unlock C: -RecoveryPassword 回復キー48桁</code></pre>回復画面ではドライブ文字がずれることがあります。<code>manage-bde -status</code> で鍵がかかっているドライブ文字を確かめ、C: の部分をその文字にしてください。「ロック解除」になったら、もう一度 <code>bootrec /scanos</code> を試します。</li>
 <li><b>Windowsのドライブ文字を確かめる</b>：<pre><code>for %d in (C D E F G H) do @if exist %d:\\Windows\\System32\\config\\SYSTEM echo %d:</code></pre>表示された文字がWindowsのドライブです。何も出ないときは、ストレージ用のドライバーが必要な機種か、ディスクの故障を疑います。</li>
 <li><b>PxHlpa64.sys を止める</b>（2026年10月末以降のWindows 11の更新のあとなら、まずこれ）：<pre><code>dir W:\\Windows\\System32\\drivers\\PxHlpa64.sys
 ren W:\\Windows\\System32\\drivers\\PxHlpa64.sys PxHlpa64.sys.old
@@ -212,17 +212,11 @@ const byDate=[...A].sort((x,y)=>y.date.localeCompare(x.date)||(x.lv==="urgent"?-
 const consult=`<div class="consult"><h2>ご相談の窓口</h2><p style="margin:0">ここに書いたのは一般的な情報です。お使いの環境に合わせた対応は、PCホームドクター（有限会社エコアズ）へご相談ください。</p><p style="margin:12px 0 0"><a class="btn" href="#contact">お問い合わせフォームへ</a></p></div>`;
 const FILTERS=[["all","すべて"],...Object.entries(CAT).map(([k,v])=>[k,v[0]]),["biz","会社向け"],["home","個人向け"]];
 const hit=(a,k)=>k==="all"||a.cat===k||(k==="biz"&&a.for.includes("会社"))||(k==="home"&&a.for.includes("個人"));
-const bear=`<svg viewBox="0 0 480 340" role="img" aria-label="富士山の前で点検する白いくま">
+const bear=`<svg viewBox="0 0 480 340" role="img" aria-label="青空と富士山">
 <rect width="480" height="340" rx="20" fill="#9fd0f5"/><circle cx="395" cy="70" r="30" fill="#ffe08a"/>
 <path d="M40 260 L200 70 Q215 55 230 70 L400 260Z" fill="#1f4e8c"/><path d="M168 108 L200 70 Q215 55 230 70 L262 108 L240 100 L226 116 L212 98 L196 116 L186 100Z" fill="#fff"/>
 <rect y="250" width="480" height="90" fill="#cfe7d2"/>
-<g transform="translate(300 150)"><ellipse cx="60" cy="130" rx="62" ry="58" fill="#fff" stroke="#c9d6e6" stroke-width="3"/>
-<circle cx="18" cy="22" r="18" fill="#fff" stroke="#c9d6e6" stroke-width="3"/><circle cx="102" cy="22" r="18" fill="#fff" stroke="#c9d6e6" stroke-width="3"/>
-<circle cx="60" cy="58" r="52" fill="#fff" stroke="#c9d6e6" stroke-width="3"/><circle cx="42" cy="54" r="5" fill="#14213a"/><circle cx="78" cy="54" r="5" fill="#14213a"/>
-<ellipse cx="60" cy="74" rx="16" ry="12" fill="#f3f6fa"/><ellipse cx="60" cy="69" rx="6" ry="4" fill="#14213a"/>
-<path d="M14 22 Q60 -18 106 22 Z" fill="#ffc531"/><rect x="10" y="18" width="100" height="8" rx="4" fill="#e0a800"/></g>
-<g transform="translate(250 230)"><rect width="80" height="56" rx="6" fill="#14213a"/><rect x="6" y="6" width="68" height="40" rx="3" fill="#6fd39b"/><path d="M22 26 l10 10 l20 -20" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/></g>
-<text x="24" y="44" font-family="M PLUS Rounded 1c,sans-serif" font-weight="800" font-size="20" fill="#14213a">点検中</text></svg>`;
+</svg>`;
 function home(){
 const top=byDate[0];
 M.innerHTML=`<div class="hero"><div class="wrap"><div>${tag(top)}<h1>${top.title}</h1><p>${top.lead}</p><a class="btn" href="#a-${top.id}">今すぐやることを見る</a><div class="meta" style="margin-top:12px">${fd(top.date)} 更新 ・ ${top.for}</div></div>${bear}</div></div>
