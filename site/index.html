@@ -107,6 +107,7 @@ dl.g dt{font-weight:700;margin-top:16px;font-family:"M PLUS Rounded 1c",sans-ser
 {
 const CAT={security:["セキュリティ",""],pc:["PCトラブル対処法","pc"],ai:["AIニュース","ai"]};
 const LV={urgent:["緊急","urgent"],warn:["注意","warn"],info:["お知らせ",""]};
+const WARN=`<div class="note"><b>大事なデータがあるときは</b>：コマンドを使う前に、データを取り出すことを先に考えてください。BitLockerの回復キー（48桁）も手元に用意します。ほかの端末で aka.ms/myrecoverykey を開くと確認できます。異音がする、動作が以前から極端に遅かったときは、電源を入れ直さずにご相談ください。</div>`;
 const A=[
 {id:"sbs-no-fix",cat:"security",lv:"urgent",date:"2026-12-19",for:"会社向け",
 title:"古いSBS 2008/2011には修正プログラムが出ません",
@@ -142,24 +143,63 @@ body:`<h2>報道の内容</h2><p>米国のIT専門メディア The Information �
 <h2>大事な点</h2><p>これは報道であり、Microsoftの公式発表ではありません。Microsoftは10月の決算でこの数字を出しておらず、ロイターの取材にもすぐには答えていません。</p>
 <h2>会社としての受け止め方</h2><p>伸びが鈍いことは「使えない」という意味ではありません。導入済みの会社は、どの業務で使われているかを一度確認するよい機会です。</p>`,
 src:[["Reuters（AOL掲載、2026/12/17）","https://www.aol.com/articles/microsoft-365-copilot-quarterly-subscriber-182325000.html"]]},
-{id:"err-0xc0000001",cat:"pc",lv:"info",date:"2026-12-05",for:"会社・個人向け",field:1,
+{id:"err-0xc0000001",cat:"pc",lv:"info",date:"2026-12-19",for:"会社・個人向け",field:1,
 title:"エラー 0xc0000001 でWindowsが起動しない",
-lead:"2026年10月末以降のWindows 11の更新と、一部のソフトの部品（PxHlpa64.sys）がぶつかって起きる例が多く見られます。",
-now:["まずデータの保全（大事なファイルのバックアップ）を考える","回復環境から「更新プログラムのアンインストール」を試す"],
-body:`<h2>原因の見分け方</h2><p>直前にWindows Updateがあったか、バックアップや書き込みソフトを入れているかで、原因の見当をつけます。</p>
-<h2>対処の順番</h2><ol><li>回復環境（WinRE）を開く</li><li>最新の品質更新プログラムをアンインストール</li><li>改善しなければ、PxHlpa64.sys を一時的に無効にする</li><li>それでもだめならスタートアップ修復・起動構成の作り直し</li></ol>
-<p>詳しい手順は記事を準備中です。</p>`,src:[]},
-{id:"bootrec-scanos-0",cat:"pc",lv:"info",date:"2026-12-10",for:"会社・個人向け",field:1,
+lead:"2026年10月末からのWindows 11の更新のあと、古いソフトの部品（PxHlpa64.sys）とぶつかって起動しなくなる例が多く見られました。12月の更新で直っています。",
+now:["USBメモリなどの周辺機器を全部外して、もう一度起動してみる","大事なデータがあるなら、修復より先にデータの取り出しを考える","起動できるPCには、12月のWindows更新（KB5135566）を入れておく"],
+body:`<h2>どんな画面か</h2><p>青い「回復」画面に「PCを修復する必要があります」「エラーコード: 0xc0000001」と出て、Windowsが起動しません。自動修復と再起動をくり返すこともあります。</p>
+<h2>原因の見分け方</h2><ul><li><b>Windows 11の更新のあとに起きた</b>：古いドライバー PxHlpa64.sys（3.1.16以前）が原因のことが多いです。古いPhotoshop Elements、Roxio、Corelなどの書き込み・編集ソフトに付いてきます。</li><li><b>SSDに入れ替えた直後</b>：起動の設定が新しいドライブを指していません。</li><li><b>停電や強制終了のあと、異音がする</b>：ディスクの故障かもしれません。手を止めてご相談ください。</li></ul>
+${WARN}
+<h2>直し方（簡単な順）</h2><p>回復画面の［トラブルシューティング］→［詳細オプション］から進めます。回復画面が出ないときは、起動中に電源ボタンを長押しして切る操作を2回くり返すと、3回目に回復画面が開きます。</p>
+<ol><li><b>周辺機器を外す</b>：USBメモリ、外付けディスク、SDカードを外し、電源も一度抜いて30秒待ってから起動します。</li>
+<li><b>最新の更新を取り消す</b>：［更新プログラムのアンインストール］→［最新の品質更新プログラムをアンインストールする］。更新の直後に起きたなら、まずこれを試します。</li>
+<li><b>スタートアップ修復・システムの復元</b>：［スタートアップ修復］で直らなければ、［システムの復元］で不具合の前の日付に戻します。個人のファイルは消えません。</li>
+<li><b>PxHlpa64.sys を止める</b>：［コマンド プロンプト］を開き、まず <code>dir C:\\Windows</code> でWindowsのあるドライブを確かめます（回復画面ではD:やE:になることがあります。X:は回復画面そのものなので使いません）。見つかったら次を入力します。<pre><code>ren C:\\Windows\\System32\\drivers\\PxHlpa64.sys PxHlpa64.sys.old
+exit</code></pre>［続行］で再起動し、起動できたら原因のソフトを更新するか削除して、12月のWindows更新を入れます。セーフモードで起動できるなら、そこから同じ名前変更をしても構いません。</li>
+<li><b>起動の設定を作り直す</b>：コマンドプロンプトで <code>bcdboot C:\\Windows</code>（C:は4で確かめたドライブ）。SSDの入れ替え後はこれで直ることが多いです。</li></ol>
+<p>12月の更新（KB5135566）で、この問題はMicrosoftが修正しました。起動できないPCを回復させる更新（KB5143112）も出ています。ただし、10月のプレビュー更新を入れたPCでは、KB5135566がエラー 0x800f081f で入らない場合があります。</p>
+<h2>ここから先はご相談ください</h2><ul><li>パソコンの設定画面（BIOS）でSSDやHDDが見えない、見えたり消えたりする</li><li>カチカチ、ジーという音がする</li><li>1〜5を試しても直らない、回復画面そのものが出ない</li><li>バックアップがなく、初期化に進めない</li></ul>
+<h2>再発を防ぐ</h2><ul><li>使っていない古い書き込みソフト・編集ソフトは削除する</li><li>BitLockerの回復キーを、起動できるうちに控えておく</li><li>大事なファイルは外付けディスクやクラウドにも保存しておく</li></ul>`,
+src:[["Microsoft Windows リリース正常性（既知の問題）","https://learn.microsoft.com/windows/release-health/"],["Microsoft Learn：Windowsの起動の問題のトラブルシューティング","https://learn.microsoft.com/en-us/windows/client-management/advanced-troubleshooting-boot-problems"]]},
+{id:"bootrec-scanos-0",cat:"pc",lv:"info",date:"2026-12-19",for:"会社・個人向け",field:1,
 title:"bootrec /scanos で「0件」と出る（更新後に起動しない）",
-lead:"0件と出ても異常とは限りません。登録済みのWindowsは数えないためです。",
-now:["BitLockerの回復キーを手元に用意する","ドライブ文字がずれていないか確認する"],
-body:`<h2>確認する順番</h2><ol><li>BitLockerで暗号化されていないか</li><li>回復環境でドライブ文字がずれていないか</li><li>PxHlpa64.sys の衝突</li><li>更新プログラムの取り消し</li><li>bcdboot で起動情報を作り直す</li></ol><p>詳しい手順は記事を準備中です。</p>`,src:[]},
-{id:"gemini-pdf-font",cat:"pc",lv:"info",date:"2026-12-17",for:"会社・個人向け",field:1,
+lead:"「識別されたWindowsの合計: 0」と出ても、Windowsが消えたとは限りません。まずWindowsのドライブが見えているかを確かめます。",
+now:["BitLockerの回復キー（48桁）を用意する","回復画面でWindowsのドライブ文字を確かめてから、コマンドを打つ","回復画面の X: ドライブは絶対に指定しない"],
+body:`<h2>なぜ0件になるのか</h2><p><code>bootrec /scanos</code> は「起動の設定にまだ登録されていないWindows」だけを数えます。正しく登録されていれば、正常でも0件です。0件になる主な理由は次の3つです。</p>
+<ul><li>BitLockerでドライブに鍵がかかっていて、中が見えない</li><li>回復画面ではドライブ文字がずれていて、Windowsのドライブを読めていない</li><li>起動の設定や起動用の区画が壊れている、またはディスクの故障</li></ul>
+${WARN}
+<h2>直し方</h2><p>回復画面の［トラブルシューティング］→［詳細オプション］→［コマンド プロンプト］で進めます。以下の <code>W:</code> は、手順2で見つけたWindowsのドライブ文字に置き換えてください。</p>
+<ol><li><b>BitLockerの鍵を開ける</b>：<pre><code>manage-bde -status
+manage-bde -unlock C: -RecoveryPassword 回復キー48桁</code></pre>「ロック解除」になったら、もう一度 <code>bootrec /scanos</code> を試します。</li>
+<li><b>Windowsのドライブ文字を確かめる</b>：<pre><code>for %d in (C D E F G H) do @if exist %d:\\Windows\\System32\\config\\SYSTEM echo %d:</code></pre>表示された文字がWindowsのドライブです。何も出ないときは、ストレージ用のドライバーが必要な機種か、ディスクの故障を疑います。</li>
+<li><b>PxHlpa64.sys を止める</b>（2026年10月末以降のWindows 11の更新のあとなら、まずこれ）：<pre><code>dir W:\\Windows\\System32\\drivers\\PxHlpa64.sys
+ren W:\\Windows\\System32\\drivers\\PxHlpa64.sys PxHlpa64.sys.old
+exit</code></pre>［続行］で再起動します。ファイルが無ければ4へ。</li>
+<li><b>更新を元に戻す</b>：まず画面の［更新プログラムのアンインストール］を試します。だめなら、途中で止まった更新を取り消します。<pre><code>dism /image:W:\\ /cleanup-image /revertpendingactions</code></pre></li>
+<li><b>起動の設定を作り直す</b>：<pre><code>diskpart
+list volume
+select volume （FAT32で100〜300MBほどの番号）
+assign letter=S
+exit
+bcdboot W:\\Windows /s S: /f UEFI</code></pre>「ブートファイルは正常に作成されました」と出れば成功です。</li>
+<li><b>ディスクとシステムファイルを直す</b>：<pre><code>chkdsk W: /f
+sfc /scannow /offbootdir=W:\\ /offwindir=W:\\Windows</code></pre></li></ol>
+<div class="note"><b>現場で多い失敗</b>：回復画面の X: ドライブを指定して bcdboot を実行してしまい、別のエラー（0xc0000001）に変わる例がありました。正しいドライブで探し直すと PxHlpa64.sys が見つかり、止めることで直りました。コマンドの前に、必ず手順2でドライブ文字を確かめてください。</div>
+<h2>ここから先はご相談ください</h2><ul><li><code>diskpart</code> の <code>list disk</code> にディスクが出ない</li><li><code>chkdsk</code> が途中で止まる、ディスクから異音がする</li><li>BitLockerの回復キーが見つからない（データを残したい場合）</li><li>1〜6を試しても同じ画面に戻る</li></ul>`,
+src:[["Microsoft Windows リリース正常性（既知の問題）","https://learn.microsoft.com/windows/release-health/"],["BitLocker 回復キーの確認（Microsoft）","https://aka.ms/myrecoverykey"]]},
+{id:"gemini-pdf-font",cat:"pc",lv:"info",date:"2026-12-19",for:"会社・個人向け",field:1,
 title:"Geminiで作ったPDFの漢字が中国語の字形になる",
-lead:"日本語の文書なのに、漢字の形が微妙に違って見える問題です。いちばん簡単で確実な直し方があります。",
-now:["Geminiの画面をそのままブラウザから印刷する","印刷先で「PDFに保存」を選ぶ（正しい日本語フォントで保存される）"],
-body:`<h2>なぜ起きるか</h2><p>PDFを作るときに、日本語用ではなく中国語用のフォントが選ばれてしまうためです。「日本語フォントで」と指示しても直らないことが多くあります。</p>
-<h2>ほかの方法</h2><ul><li>Canvasで作ってGoogleドキュメントに書き出し、そこからPDFにする</li><li>Wordに貼ってからPDFにする</li></ul>`,src:[]}
+lead:"日本語の文書なのに、漢字の形だけが中国語風になる問題です。Geminiの画面をブラウザから印刷すれば、正しい日本語のまま保存できます。",
+now:["GeminiのPDFボタンは使わず、画面をブラウザ（Chrome、Edge、Safari）から印刷する","印刷先で「PDFとして保存」を選ぶ"],
+body:`<h2>どんな症状か</h2><p>「入」「図」「直」「骨」などの漢字が、少しだけ形の違う中国語風の字になります。画面では正しく見えていても、PDFにすると崩れることがあります。</p>
+<h2>なぜ起きるのか</h2><p>日本語と中国語は、同じ漢字の番号（文字コード）を使っています。どの形で描くかはフォントが決めるため、PDFを作るときに中国語用のフォントが選ばれると、中国風の形になります。GeminiのPDFはGoogle側で作られるため、「日本語フォントで」と頼んでも直らないことが多くあります。</p>
+<h2>直し方</h2><ol><li><b>画面をそのまま印刷する（いちばん手軽）</b>：Geminiの画面で日本語が正しく見えているなら、Windowsは Ctrl＋P、Macは command＋P を押し、送り先を「PDFとして保存」にします。手元のパソコンの日本語フォントで保存されます。</li>
+<li><b>Googleドキュメントを経由する（いちばん確実）</b>：Canvasの共有メニューから「Googleドキュメントにエクスポート」を選び、全体のフォントを「Noto Sans JP」「BIZ UDPゴシック」などにしてから、［ファイル］→［ダウンロード］→［PDF］で保存します。</li>
+<li><b>Wordに貼り付けてPDFにする</b>：フォントを「游ゴシック」「メイリオ」などにして、PDFとして保存します。</li></ol>
+<div class="note"><b>Acrobatだけおかしい場合</b>：PDFにフォントが入っていないと、Adobe Acrobatで開いたときだけ中国語風になることがあります。EdgeやChromeで開けば正しく見えることが多いです。人に渡すものは、上の方法で作り直すと安心です。</div>
+<h2>効きにくい方法</h2><p>プロンプトで「日本語フォントを使って」と頼む方法は、直らなかったという報告が多くあります。</p>
+<p>Googleからは、この問題の公式な案内や修正の発表はまだありません（2026年12月19日時点）。</p>`,
+src:[["DevelopersIO：Gemini CanvasからGoogleドキュメントに出力する","https://dev.classmethod.jp/articles/export-docs-from-gemini-canvas/"]]}
 ];
 const $=s=>document.querySelector(s),M=$("#main");
 const VIDEOS=[{ch:"パソコン博士TAIKI",title:"Gemini Task機能が日本で無料に（ショート）",url:"https://youtube.com/shorts/p8Gci8FZgow",note:"頼んでおくと、端末を閉じてもGeminiが裏で作業を進めてくれる機能の紹介です。",rel:"gemini-task"}];
@@ -194,7 +234,7 @@ $("#f").addEventListener("click",e=>{const b=e.target.closest("button");if(b)sho
 const vcard=v=>`<a class="card" href="${v.url}" target="_blank" rel="noopener"><span class="tag">外部の動画</span><h3>${v.title}</h3><p>${v.note}</p><span class="meta">チャンネル：${v.ch}（YouTube）</span></a>`;
 function list(k){const L=byDate.filter(a=>a.cat===k);M.innerHTML=`<section class="band"><div class="wrap"><div class="head"><h2>${CAT[k][0]}</h2><span class="meta">${L.length}件</span></div><div class="grid">${L.map(card).join("")}</div></div></section>`}
 function detail(a){
-const src=a.src.length?`<h2>出典</h2><ul>${a.src.map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join("")}</ul>`:a.field?`<h2>情報のもと</h2><p>エコアズのサポート現場で多く見られた例をもとにしています。</p>`:"";
+const src=(a.field?`<h2>情報のもと</h2><p>エコアズのサポート現場で多く見られた例をもとにしています。</p>`:"")+(a.src.length?`<h2>${a.field?"参考にした公式情報など":"出典"}</h2><ul>${a.src.map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join("")}</ul>`:"");
 const fx=FIX.filter(f=>f.id===a.id);
 M.innerHTML=`<article><a class="back" href="#list-${a.cat}">← ${CAT[a.cat][0]}の一覧へ</a><div>${tag(a)} <span class="meta">${fd(a.date)} ・ ${a.for}</span></div><h1>${a.title}</h1><p>${a.lead}</p>
 <div class="now"><h2>今すぐやること</h2><ul>${a.now.map(x=>`<li>${x}</li>`).join("")}</ul></div>${a.body}${src}
