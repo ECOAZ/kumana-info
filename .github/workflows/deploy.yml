@@ -1,0 +1,30 @@
+name: deploy
+# main（本番の枝）に入ったときだけ、さくらへ転送する。draft（下書き）では動かない。
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency: deploy
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: check secrets
+        id: chk
+        env:
+          HOST: ${{ secrets.SAKURA_HOST }}
+        run: |
+          if [ -z "$HOST" ]; then echo "Secrets未設定のため転送しません"; echo "ok=false" >> "$GITHUB_OUTPUT"; else echo "ok=true" >> "$GITHUB_OUTPUT"; fi
+      - name: send to sakura
+        if: steps.chk.outputs.ok == 'true'
+        env:
+          KEY: ${{ secrets.SAKURA_KEY }}
+          HOST: ${{ secrets.SAKURA_HOST }}
+          USER_: ${{ secrets.SAKURA_USER }}
+          DEST: ${{ secrets.SAKURA_PATH }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/id && chmod 600 ~/.ssh/id
+          ssh-keyscan "$HOST" >> ~/.ssh/known_hosts
+          rsync -avz --delete --exclude '.well-known' --exclude '.htaccess' -e "ssh -i ~/.ssh/id" site/ "$USER_@$HOST:$DEST/"
