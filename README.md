@@ -8,4 +8,4 @@
 - 公開は広報の監督の判断のあと、`draft` から `main` へのプルリクエストを取り込んで行う。
 - 戻すとき: 取り込んだプルリクエストの「Revert」を押して取り込む（1操作で前の状態に戻り、自動で再転送される）。
 
-転送に使う値は GitHub の Secrets に入れる（SAKURA_HOST / SAKURA_USER / SAKURA_KEY / SAKURA_PATH）。このリポジトリに鍵やパスワードは書かない。
+転送に使う値は GitHub の Secrets に入れる（SAKURA_HOST / SAKURA_USER / SAKURA_KEY / SAKURA_PATH / SAKURA_KNOWN_HOSTS）。SAKURA_PATH は /home/…/www/info 以外だと転送を中止する。このリポジトリに鍵やパスワードは書かない。

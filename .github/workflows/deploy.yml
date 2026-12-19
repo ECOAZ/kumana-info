@@ -23,8 +23,21 @@ jobs:
           HOST: ${{ secrets.SAKURA_HOST }}
           USER_: ${{ secrets.SAKURA_USER }}
           DEST: ${{ secrets.SAKURA_PATH }}
+          KNOWN: ${{ secrets.SAKURA_KNOWN_HOSTS }}
         run: |
+          # 転送先の取り違え防止: info.ecoaz.jp 専用フォルダ（末尾が /www/info）以外には送らない
+          case "$DEST" in
+            /home/*/www/info) ;;
+            *) echo "SAKURA_PATH が info 専用フォルダではないため中止します"; exit 1 ;;
+          esac
+          # サーバーの確かめ方: 事前に登録した指紋だけを信用する（毎回の ssh-keyscan はしない）
+          if [ -z "$KNOWN" ]; then echo "SAKURA_KNOWN_HOSTS が未登録のため中止します"; exit 1; fi
           mkdir -p ~/.ssh
           printf '%s\n' "$KEY" > ~/.ssh/id && chmod 600 ~/.ssh/id
-          ssh-keyscan "$HOST" >> ~/.ssh/known_hosts
-          rsync -avz --delete --exclude '.well-known' --exclude '.htaccess' -e "ssh -i ~/.ssh/id" site/ "$USER_@$HOST:$DEST/"
+          printf '%s\n' "$KNOWN" > ~/.ssh/known_hosts
+          SSH="ssh -i ~/.ssh/id -o StrictHostKeyChecking=yes"
+          OPTS="-avz --delete --exclude .well-known --exclude .htaccess"
+          echo "== 予定の確認（dry-run）=="
+          rsync $OPTS --dry-run -e "$SSH" site/ "$USER_@$HOST:$DEST/"
+          echo "== 本番の転送 =="
+          rsync $OPTS -e "$SSH" site/ "$USER_@$HOST:$DEST/"
