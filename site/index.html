@@ -3,15 +3,249 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
 <title>クマーナ情報室</title>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;font:16px/1.8 "Hiragino Sans","Yu Gothic",sans-serif;background:#dcecfb;color:#14213a;text-align:center;padding:20px}h1{font-size:32px;margin:0 0 8px}a{color:#1f4e8c}</style>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="会社と個人のパソコン利用者向けに、セキュリティの注意喚起、PCトラブルの対処法、AIニュースを詳しく解説する情報サイトの試作。富士山と白いくまの絵を入口に、分類ごとの記事一覧と記事詳細を読める。インスタ投稿からリンクする解説ページ、ニュースブログ、お知らせ掲示板のようなもの。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1a2e);--ink:light-dark(#14213a,#eef3fa);--sub:light-dark(#4a5a74,#a9b8cf);
+--sky:light-dark(#dcecfb,#13294a);--fuji:#1f4e8c;--snow:#ffffff;--red:#d8392f;--amber:#b86a00;--line:light-dark(#d6e0ec,#24395a);--card:light-dark(#f4f8fd,#11233e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"M PLUS Rounded 1c","Noto Sans JP",sans-serif;line-height:1.25;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--fuji);color:#fff}
+header .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:12px}
+.logo{font:800 22px "M PLUS Rounded 1c",sans-serif;text-decoration:none;margin-right:auto}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover,nav a[aria-current]{background:rgba(255,255,255,.16)}
+a:focus-visible,button:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
+.hero{background:var(--sky)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center;padding-block:36px}
+.hero svg{width:100%;height:auto;display:block}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--line);color:var(--ink)}
+.tag.urgent{background:var(--red);color:#fff}.tag.warn{background:var(--amber);color:#fff}.tag.ai{background:var(--fuji);color:#fff}.tag.pc{background:#2f7d5b;color:#fff}
+.hero h1{font-size:clamp(28px,4.2vw,46px);margin:12px 0}
+.hero p{color:var(--sub);margin:0 0 18px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:10px;background:var(--red);color:#fff;font-weight:700;text-decoration:none}
+.meta{font-size:13px;color:var(--sub)}
+section{padding-block:36px}
+.band{background:var(--card)}
+.head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.head h2{font-size:clamp(22px,3vw,30px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:14px;background:var(--bg);border:1px solid var(--line);text-decoration:none}
+.band .card{background:var(--bg)}
+section:not(.band) .card{background:var(--card)}
+.card h3{font-size:18px}
+.card p{margin:0;font-size:15px;color:var(--sub)}
+.card:hover{border-color:var(--fuji)}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--fuji);color:#fff;border-color:var(--fuji)}
+article{max-width:760px;margin:0 auto;padding:36px 20px 48px}
+article h1{font-size:clamp(26px,4vw,40px);margin:12px 0 8px}
+article h2{font-size:21px;margin:30px 0 8px}
+article .now{background:light-dark(#fff1ef,#3a1512);border-left:5px solid var(--red);padding:14px 18px;border-radius:8px;margin:20px 0}
+article .now h2{margin:0 0 6px;color:var(--red)}
+article .note{background:var(--card);padding:12px 16px;border-radius:8px;font-size:15px}
+article ul,article ol{padding-left:1.4em}
+.back{display:inline-flex;min-height:44px;align-items:center;text-decoration:none;color:var(--fuji);font-weight:700}
+:root[data-theme=dark] .back{color:#8fc0ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .back{color:#8fc0ff}}
+.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.about div{border-top:4px solid var(--fuji);padding-top:10px}
+.about b{display:block;font-family:"M PLUS Rounded 1c",sans-serif;font-size:18px;margin-bottom:4px}
+footer{background:var(--fuji);color:#dfe9f7;font-size:14px;padding-block:24px}
+.crumb{background:var(--card);border-bottom:1px solid var(--line);font-size:14px}.crumb .wrap{padding-block:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.crumb a{color:inherit}.crumb span[aria-current]{color:var(--sub)}
+.foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}
+.foot b{color:#fff;font-size:15px}
+.consult{margin-top:32px;padding:18px 20px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.consult h2{margin:0 0 6px;font-size:19px}
+.sup{margin-top:20px;font-size:14px;color:var(--sub)}
+dl.g dt{font-weight:700;margin-top:16px;font-family:"M PLUS Rounded 1c",sans-serif;font-size:18px}dl.g dd{margin:4px 0 0}
+.page{max-width:860px;margin:0 auto;padding:36px 20px 48px}.page h1{font-size:clamp(26px,4vw,40px);margin-bottom:12px}.page h2{font-size:21px;margin:28px 0 8px}
+.mon{margin-top:24px}.mon h2{font-size:20px;margin-bottom:8px}.mon ul{padding-left:1.2em}
+.sample{font-size:13px;color:var(--sub);margin-top:8px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero svg{max-width:420px;margin:0 auto}}
+</style>
 </head>
 <body>
-<div>
-<h1>クマーナ情報室</h1>
-<p>ただいま準備中です。</p>
-<p>運営：有限会社エコアズ（山梨県富士吉田市）<br><a href="https://ecoaz.jp/">エコアズ総合案内</a></p>
+<div style="background:#d8392f;color:#fff;text-align:center;font-weight:700;padding:8px 16px">内部用の試作です（非公開）。構成と内容は広報の監督の指示を受けてから決めます。</div>
+<header><div class="wrap">
+<a class="logo" href="#top">クマーナ情報室</a>
+<nav id="nav">
+<a href="#top">トップ</a>
+<a href="#list-security">セキュリティ</a>
+<a href="#list-pc">PCトラブル対処法</a>
+<a href="#list-ai">AIニュース</a>
+<a href="#videos">おすすめ動画</a>
+<a href="#archive">過去の情報</a>
+<a href="#glossary">用語集</a>
+<a href="#about">この情報室について</a>
+<a href="#contact">お問い合わせ</a>
+</nav>
+</div></header>
+<nav class="crumb" aria-label="現在の場所"><div class="wrap" id="crumb"></div></nav>
+
+<main id="main"></main>
+
+<footer><div class="wrap">
+<div class="foot">
+<div><b>ご相談の窓口</b><br>パソコンのお困りごとは、PCホームドクター（有限会社エコアズ）へご相談ください。<br><a href="#contact">お問い合わせフォーム</a>からどうぞ。</div>
+<div><b>運営者</b><br>有限会社エコアズ（山梨県富士吉田市）<br><a href="https://ecoaz.jp/" target="_blank" rel="noopener">エコアズ総合案内</a> ・ <a href="https://ecoaz.co.jp/" target="_blank" rel="noopener">会社案内</a> ・ <a href="https://ecoaz.jp/kumana" target="_blank" rel="noopener">クマーナ（本家）</a><br><a href="#about">この情報室について</a> ・ <a href="#privacy">プライバシーポリシー</a></div>
 </div>
+<div class="sample">クマーナ情報室（内部用の試作・非公開）。イラストは仮の絵です。</div>
+</div></footer>
+
+<script>
+{
+const CAT={security:["セキュリティ",""],pc:["PCトラブル対処法","pc"],ai:["AIニュース","ai"]};
+const LV={urgent:["緊急","urgent"],warn:["注意","warn"],info:["お知らせ",""]};
+const A=[
+{id:"sbs-no-fix",cat:"security",lv:"urgent",date:"2026-12-19",for:"会社向け",
+title:"古いSBS 2008/2011には修正プログラムが出ません",
+lead:"最近見つかったIIS・Exchangeの悪用中の弱点でも、SBSは調査の対象外です。対象外は安全という意味ではありません。",
+now:["メール用のWeb画面（OWA・RWA、443番ポート）をインターネットに公開していないか確認する","公開している場合は、外から入れないように閉じるか、VPN経由だけにする","SBSからの移行（Microsoft 365や新しいサーバー）の相談を始める"],
+body:`<h2>何が起きているか</h2><p>12月に入り、IISやExchange Serverの弱点が実際に悪用されていると公式に発表されています。新しいWindows Serverには修正プログラムや回避策が出ていますが、Small Business Server（SBS）2008/2011はサポートが終わっているため、調査の対象にも修正の対象にもなりません。</p>
+<h2>対象</h2><p>今もSBS 2008またはSBS 2011を使っている事務所・会社。特に、外出先からメールを読むためにWeb画面を公開している場合です。</p>
+<h2>なぜ危ないのか</h2><p>SBSにはIISとExchangeが標準で入っています。修正が出ないため、弱点が見つかるたびに「ふさぐ手段がない」状態が積み重なっていきます。</p>`,
+src:[["Microsoft 製品のサポート期間（ライフサイクル）","https://learn.microsoft.com/ja-jp/lifecycle/"]]},
+{id:"iis2bleed",cat:"security",lv:"warn",date:"2026-12-18",for:"会社向け",
+title:"IIS2Bleed：Webサーバーから秘密の情報が漏れるおそれ",
+lead:"Windowsの通信部品（HTTP.sys）の弱点が悪用されています。12月8日のWindows更新で修正済みです。",
+now:["Webサーバー（IIS）を動かしているWindowsに12月の更新が入っているか確認する","インターネットに公開しているサーバーは、念のため machineKey などの秘密の設定値の作り直しを検討する","SBSは修正が出ないため、外部公開をやめる（上の記事を参照）"],
+body:`<h2>何が起きたか</h2><p>CVE-2026-145705、通称「IIS2Bleed」。HTTP/2の通信を処理する部分で、本来読めないメモリーの中身を読み取られるおそれがあります。漏れる情報には、サイトの認証に使う machineKey などが含まれる可能性があります。</p>
+<h2>深刻さ</h2><ul><li>深刻度（CVSS）：7.5</li><li>Microsoftが12月16日に悪用を確認</li><li>悪用が確認された脆弱性の公的なリスト（KEV）にも追加</li></ul>
+<h2>修正</h2><p>2026年12月8日のWindows定例更新に修正が含まれています。</p>`,
+src:[["Microsoft セキュリティ更新プログラム ガイド","https://msrc.microsoft.com/update-guide/"]]},
+{id:"gemini-task",cat:"ai",lv:"info",date:"2026-12-19",for:"個人向け",
+title:"GeminiのTask機能が日本でも無料に",
+lead:"頼んでおくと、パソコンやスマホを閉じてもGeminiが裏で作業を進めてくれる機能です。",
+now:["Geminiアプリで「タスク」に切り替えて、毎朝のまとめなど繰り返しの作業を頼んでみる","お金の支払いやメール送信を任せるときは、利用上限や確認の設定を先に見る"],
+body:`<h2>何ができるか</h2><p>長い作業や決まった時間の作業を頼むと、Geminiがバックグラウンドで進めます。例えば「毎朝7時にニュースをまとめてメールで送る」といった使い方ができます。</p>
+<h2>いつから、どこで</h2><p>Googleが2026年11月17日に発表し、日本を含む6か国で無料プランでも使えるようになりました。それまでは有料プランが必要でした。</p>
+<div class="note">似た名前の「Gemini エージェント」（12月14日発表、頼まれる前に先回りして知らせる機能）は、まだ日本では使えません。Googleは2027年初めに対象国を広げる予定としています。</div>
+<h2>動画で見る</h2><p>外部のYouTubeチャンネル「パソコン博士TAIKI」さんが、ショート動画で紹介しています（出典の欄にリンクがあります）。</p>`,
+src:[["パソコン博士TAIKI「Gemini Task機能が日本で無料に」（YouTube ショート）","https://youtube.com/shorts/p8Gci8FZgow"],["HelenTech（2026/11/18）","https://helentech.jp/news-gemini-tasks-free-six-countries-93752/"],["スマホダイジェスト（2026/12/16）","https://smhn.info/202612-google-gemini-app-agent-free-launch-japan-excluded"]]},
+{id:"copilot-growth",cat:"ai",lv:"info",date:"2026-12-18",for:"会社向け",
+title:"Microsoft 365 Copilotの契約の伸びが鈍化と報道",
+lead:"関係者の話として報じられたもので、Microsoftは数字を公表していません。",
+now:["Copilotを入れるかどうかは、他社の動きではなく自社で使う場面があるかで決める","契約や更新の前に、試用で実際の業務に役立つかを確かめる"],
+body:`<h2>報道の内容</h2><p>米国のIT専門メディア The Information が関係者2人の話として報じ、ロイターが12月17日（米国時間）に伝えました。</p>
+<ul><li>9月末の契約者数：約3,800万</li><li>7〜9月の増加：約500万（その前の3か月は約1,300万）</li><li>前の3か月と比べて約15%の増加で、数字が出始めてから最も小さい伸び</li></ul>
+<h2>大事な点</h2><p>これは報道であり、Microsoftの公式発表ではありません。Microsoftは10月の決算でこの数字を出しておらず、ロイターの取材にもすぐには答えていません。</p>
+<h2>会社としての受け止め方</h2><p>伸びが鈍いことは「使えない」という意味ではありません。導入済みの会社は、どの業務で使われているかを一度確認するよい機会です。</p>`,
+src:[["Reuters（AOL掲載、2026/12/17）","https://www.aol.com/articles/microsoft-365-copilot-quarterly-subscriber-182325000.html"]]},
+{id:"err-0xc0000001",cat:"pc",lv:"info",date:"2026-12-05",for:"会社・個人向け",field:1,
+title:"エラー 0xc0000001 でWindowsが起動しない",
+lead:"2026年10月末以降のWindows 11の更新と、一部のソフトの部品（PxHlpa64.sys）がぶつかって起きる例が多く見られます。",
+now:["まずデータの保全（大事なファイルのバックアップ）を考える","回復環境から「更新プログラムのアンインストール」を試す"],
+body:`<h2>原因の見分け方</h2><p>直前にWindows Updateがあったか、バックアップや書き込みソフトを入れているかで、原因の見当をつけます。</p>
+<h2>対処の順番</h2><ol><li>回復環境（WinRE）を開く</li><li>最新の品質更新プログラムをアンインストール</li><li>改善しなければ、PxHlpa64.sys を一時的に無効にする</li><li>それでもだめならスタートアップ修復・起動構成の作り直し</li></ol>
+<p>詳しい手順は記事を準備中です。</p>`,src:[]},
+{id:"bootrec-scanos-0",cat:"pc",lv:"info",date:"2026-12-10",for:"会社・個人向け",field:1,
+title:"bootrec /scanos で「0件」と出る（更新後に起動しない）",
+lead:"0件と出ても異常とは限りません。登録済みのWindowsは数えないためです。",
+now:["BitLockerの回復キーを手元に用意する","ドライブ文字がずれていないか確認する"],
+body:`<h2>確認する順番</h2><ol><li>BitLockerで暗号化されていないか</li><li>回復環境でドライブ文字がずれていないか</li><li>PxHlpa64.sys の衝突</li><li>更新プログラムの取り消し</li><li>bcdboot で起動情報を作り直す</li></ol><p>詳しい手順は記事を準備中です。</p>`,src:[]},
+{id:"gemini-pdf-font",cat:"pc",lv:"info",date:"2026-12-17",for:"会社・個人向け",field:1,
+title:"Geminiで作ったPDFの漢字が中国語の字形になる",
+lead:"日本語の文書なのに、漢字の形が微妙に違って見える問題です。いちばん簡単で確実な直し方があります。",
+now:["Geminiの画面をそのままブラウザから印刷する","印刷先で「PDFに保存」を選ぶ（正しい日本語フォントで保存される）"],
+body:`<h2>なぜ起きるか</h2><p>PDFを作るときに、日本語用ではなく中国語用のフォントが選ばれてしまうためです。「日本語フォントで」と指示しても直らないことが多くあります。</p>
+<h2>ほかの方法</h2><ul><li>Canvasで作ってGoogleドキュメントに書き出し、そこからPDFにする</li><li>Wordに貼ってからPDFにする</li></ul>`,src:[]}
+];
+const $=s=>document.querySelector(s),M=$("#main");
+const VIDEOS=[{ch:"パソコン博士TAIKI",title:"Gemini Task機能が日本で無料に（ショート）",url:"https://youtube.com/shorts/p8Gci8FZgow",note:"頼んでおくと、端末を閉じてもGeminiが裏で作業を進めてくれる機能の紹介です。",rel:"gemini-task"}];
+const GLOSS=[["脆弱性（ぜいじゃくせい）","ソフトの設計や作りの弱点。悪用されると、勝手に操作されたり情報を盗まれたりします。修正プログラムでふさぎます。"],["CVSS","弱点の深刻さを0〜10の数字で表したもの。9以上はとくに危険とされます。"],["SBS（Small Business Server）","小さな会社向けにWindows Server、メール（Exchange）などをひとまとめにした製品。2008/2011はサポートが終わっています。"],["443番ポート","安全なWeb通信（https）に使う入口の番号。ここをインターネットに開けていると、外からWeb画面に届きます。"],["OWA・RWA","外出先からWebブラウザでメールや社内のパソコンを使うための画面。SBSでは標準で用意されています。"],["machineKey","Webサイトがログイン状態などを守るために使う秘密の値。漏れると、なりすましに使われるおそれがあります。"],["KEV","実際に悪用が確認された弱点を集めた公的なリスト。載ったものは早めの対応が必要です。"],["回復環境（WinRE）","Windowsが起動しないときに使う修復用の画面。更新の取り消しや起動の修復ができます。"]];
+const FIX=[];
+const tag=a=>`<span class="tag ${LV[a.lv][1]||CAT[a.cat][1]}">${a.lv==="info"?CAT[a.cat][0]:LV[a.lv][0]}</span>`;
+const fd=d=>{const[y,m,x]=d.split("-");return `${y}年${+m}月${+x}日`};
+const card=a=>`<a class="card" href="#a-${a.id}">${tag(a)}<h3>${a.title}</h3><p>${a.lead}</p><span class="meta">${fd(a.date)} ・ ${a.for}</span></a>`;
+const byDate=[...A].sort((x,y)=>y.date.localeCompare(x.date)||(x.lv==="urgent"?-1:1));
+const consult=`<div class="consult"><h2>ご相談の窓口</h2><p style="margin:0">ここに書いたのは一般的な情報です。お使いの環境に合わせた対応は、PCホームドクター（有限会社エコアズ）へご相談ください。</p><p style="margin:12px 0 0"><a class="btn" href="#contact">お問い合わせフォームへ</a></p></div>`;
+const FILTERS=[["all","すべて"],...Object.entries(CAT).map(([k,v])=>[k,v[0]]),["biz","会社向け"],["home","個人向け"]];
+const hit=(a,k)=>k==="all"||a.cat===k||(k==="biz"&&a.for.includes("会社"))||(k==="home"&&a.for.includes("個人"));
+const bear=`<svg viewBox="0 0 480 340" role="img" aria-label="富士山の前で点検する白いくま">
+<rect width="480" height="340" rx="20" fill="#9fd0f5"/><circle cx="395" cy="70" r="30" fill="#ffe08a"/>
+<path d="M40 260 L200 70 Q215 55 230 70 L400 260Z" fill="#1f4e8c"/><path d="M168 108 L200 70 Q215 55 230 70 L262 108 L240 100 L226 116 L212 98 L196 116 L186 100Z" fill="#fff"/>
+<rect y="250" width="480" height="90" fill="#cfe7d2"/>
+<g transform="translate(300 150)"><ellipse cx="60" cy="130" rx="62" ry="58" fill="#fff" stroke="#c9d6e6" stroke-width="3"/>
+<circle cx="18" cy="22" r="18" fill="#fff" stroke="#c9d6e6" stroke-width="3"/><circle cx="102" cy="22" r="18" fill="#fff" stroke="#c9d6e6" stroke-width="3"/>
+<circle cx="60" cy="58" r="52" fill="#fff" stroke="#c9d6e6" stroke-width="3"/><circle cx="42" cy="54" r="5" fill="#14213a"/><circle cx="78" cy="54" r="5" fill="#14213a"/>
+<ellipse cx="60" cy="74" rx="16" ry="12" fill="#f3f6fa"/><ellipse cx="60" cy="69" rx="6" ry="4" fill="#14213a"/>
+<path d="M14 22 Q60 -18 106 22 Z" fill="#ffc531"/><rect x="10" y="18" width="100" height="8" rx="4" fill="#e0a800"/></g>
+<g transform="translate(250 230)"><rect width="80" height="56" rx="6" fill="#14213a"/><rect x="6" y="6" width="68" height="40" rx="3" fill="#6fd39b"/><path d="M22 26 l10 10 l20 -20" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/></g>
+<text x="24" y="44" font-family="M PLUS Rounded 1c,sans-serif" font-weight="800" font-size="20" fill="#14213a">点検中</text></svg>`;
+function home(){
+const top=byDate[0];
+M.innerHTML=`<div class="hero"><div class="wrap"><div>${tag(top)}<h1>${top.title}</h1><p>${top.lead}</p><a class="btn" href="#a-${top.id}">今すぐやることを見る</a><div class="meta" style="margin-top:12px">${fd(top.date)} 更新 ・ ${top.for}</div></div>${bear}</div></div>
+<section class="band"><div class="wrap"><div class="head"><h2>新着情報</h2><div class="filters" id="f">${FILTERS.map(([k,v],i)=>`<button data-k="${k}" aria-pressed="${!i}">${v}</button>`).join("")}</div></div><div class="grid" id="g"></div></div></section>
+<section><div class="wrap"><div class="head"><h2>おすすめ動画</h2><a class="back" href="#videos">一覧へ</a></div><div class="grid">${VIDEOS.map(vcard).join("")}</div></div></section>`;
+const g=$("#g"),show=k=>{g.innerHTML=byDate.filter(a=>hit(a,k)).map(card).join("")||'<p class="meta">該当する記事はまだありません。</p>';document.querySelectorAll("#f button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k))};
+$("#f").addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(b.dataset.k)});show("all");
+}
+const vcard=v=>`<a class="card" href="${v.url}" target="_blank" rel="noopener"><span class="tag">外部の動画</span><h3>${v.title}</h3><p>${v.note}</p><span class="meta">チャンネル：${v.ch}（YouTube）</span></a>`;
+function list(k){const L=byDate.filter(a=>a.cat===k);M.innerHTML=`<section class="band"><div class="wrap"><div class="head"><h2>${CAT[k][0]}</h2><span class="meta">${L.length}件</span></div><div class="grid">${L.map(card).join("")}</div></div></section>`}
+function detail(a){
+const src=a.src.length?`<h2>出典</h2><ul>${a.src.map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join("")}</ul>`:a.field?`<h2>情報のもと</h2><p>エコアズのサポート現場で多く見られた例をもとにしています。</p>`:"";
+const fx=FIX.filter(f=>f.id===a.id);
+M.innerHTML=`<article><a class="back" href="#list-${a.cat}">← ${CAT[a.cat][0]}の一覧へ</a><div>${tag(a)} <span class="meta">${fd(a.date)} ・ ${a.for}</span></div><h1>${a.title}</h1><p>${a.lead}</p>
+<div class="now"><h2>今すぐやること</h2><ul>${a.now.map(x=>`<li>${x}</li>`).join("")}</ul></div>${a.body}${src}
+${fx.length?`<h2>訂正・続報の履歴</h2><ul>${fx.map(f=>`<li>${fd(f.date)}：${f.text}</li>`).join("")}</ul>`:""}
+<p class="sup">監修：エコアズ代表 ・ 間違いが分かった場合は、日付をつけて訂正し、履歴を残します。</p>${consult}</article>`;
+}
+function page(h,html){M.innerHTML=`<div class="page"><h1>${h}</h1>${html}</div>`}
+function videos(){page("おすすめ動画",`<p>パソコンやAIの使い方が分かりやすい、外部のYouTubeチャンネルの動画を紹介しています。動画はそれぞれのチャンネルのものです。</p><div class="grid" style="margin-top:16px">${VIDEOS.map(vcard).join("")}</div>`)}
+function archive(){
+const by={};byDate.forEach(a=>{const m=a.date.slice(0,7);(by[m]=by[m]||[]).push(a)});
+page("過去の情報",Object.entries(by).map(([m,L])=>{const[y,mm]=m.split("-");return `<div class="mon"><h2>${y}年${+mm}月</h2><ul>${L.map(a=>`<li><a href="#a-${a.id}">${a.title}</a> <span class="meta">${fd(a.date)} ・ ${CAT[a.cat][0]}</span></li>`).join("")}</ul></div>`}).join("")+`<h2>訂正・続報の履歴</h2>${FIX.length?`<ul>${FIX.map(f=>`<li>${fd(f.date)}：${f.text}</li>`).join("")}</ul>`:'<p class="meta">いまのところ訂正はありません。</p>'}`)}
+function glossary(){page("用語集",`<p>記事に出てくる言葉を、やさしく説明します。</p><dl class="g">${GLOSS.map(([t,d])=>`<dt>${t}</dt><dd>${d}</dd>`).join("")}</dl>`)}
+function about(){page("この情報室について",`<p>クマーナ情報室は、有限会社エコアズが責任を持ってお届けするパソコンとAIの情報の場です。富士のくまさん「クマーナ」が案内役を務めます。</p>
+<h2>運営者</h2><p>有限会社エコアズ（山梨県富士吉田市）<br>お問い合わせは<a href="#contact">お問い合わせフォーム</a>から受け付けています。</p>
+<h2>監修</h2><p>記事は、パソコンのサポート現場で長く経験を積んだエコアズ代表が監修しています。</p>
+<h2>AIの使い方について</h2><p>AIで情報を集め、公式情報で裏を取り、人が確認して出しています。</p>
+<h2>訂正の方針</h2><p>間違いが分かった場合は、日付をつけて訂正し、その履歴を記事と<a href="#archive">過去の情報</a>に残します。</p>
+<h2>お断り</h2><p>掲載している内容は一般的な情報です。お使いの環境に合わせた対応は、ご相談ください。</p>${consult}`)}
+const KINDS=[["パソコンの不具合・トラブル","起動しない、エラーが出る、動きが遅い、データが消えた など"],["会社のセキュリティ・バックアップ","ウイルスや不正アクセスが心配、古いサーバーの扱い、バックアップの相談 など"],["記事へのご指摘・ご意見","内容の誤り、分かりにくいところ、取り上げてほしい話題"],["その他","取材やそのほかのお問い合わせ"]];
+function contact(){page("お問い合わせ",`<p>パソコンのお困りごと、記事へのご指摘などは、お問い合わせフォームから受け付けています。いただいた内容を確認し、必要に応じて担当者からご連絡します。</p>
+<p><span class="btn" style="background:var(--sub);cursor:default">お問い合わせフォーム（準備中）</span></p>
+<h2>お問い合わせの種類</h2><ul>${KINDS.map(([t,d])=>`<li><b>${t}</b>：${d}</li>`).join("")}</ul>
+<h2>ご了承ください</h2><ul><li>すべてのお問い合わせにお返事できるとは限りません。</li><li>お使いの環境を見ないと判断できないご相談は、PCホームドクター（有償のサポート）をご案内する場合があります。</li><li>データが消えた、ウイルスに感染したかもしれないなど急ぎの場合は、パソコンの電源を切ってそのままにし、操作を続けないでください。</li></ul>
+<p>いただいた情報の扱いは<a href="#privacy">プライバシーポリシー</a>をご覧ください。</p>`)}
+function privacy(){page("プライバシーポリシー",`<p class="note" style="background:var(--card);padding:12px 16px;border-radius:8px">下書きです。公開前に内容を確認して確定します。</p>
+<p>有限会社エコアズ（以下「当社」）は、クマーナ情報室のお問い合わせフォームでお預かりする個人情報を、次のとおり取り扱います。</p>
+<h2>1. お預かりする情報</h2><p>お名前、メールアドレス、電話番号（任意）、会社名（任意）、お問い合わせの種類と内容、お使いの機器やソフトの情報（任意）。</p>
+<h2>2. 使う目的</h2><ul><li>お問い合わせへの回答とご連絡</li><li>ご相談内容に合ったサポートのご案内</li><li>記事の訂正や改善（個人が分からない形にしてから使います）</li></ul><p>これ以外の目的には使いません。</p>
+<h2>3. 第三者への提供</h2><p>法令に基づく場合を除き、ご本人の同意なく第三者に提供しません。</p>
+<h2>4. 外部サービスの利用</h2><p>お問い合わせフォームにはGoogleフォームを使っており、お預かりした情報はGoogleのサービス上に保存されます。</p>
+<h2>5. 管理と保存期間</h2><p>お預かりした情報は、担当者だけが見られるように管理し、対応が終わってから一定期間が過ぎたものは削除します。</p>
+<h2>6. 開示・訂正・削除のご依頼</h2><p>ご自身の情報の確認、訂正、削除をご希望の場合は、<a href="#contact">お問い合わせフォーム</a>からご連絡ください。ご本人であることを確認したうえで対応します。</p>
+<h2>7. 改定</h2><p>この方針は必要に応じて見直し、改定した場合はこのページでお知らせします。</p>
+<p class="meta">制定日：（公開日を記入）<br>有限会社エコアズ（山梨県富士吉田市）</p>`)}
+const PAGES={videos,archive,glossary,about,contact,privacy};
+const PNAME={videos:"おすすめ動画",archive:"過去の情報",glossary:"用語集",about:"この情報室について",contact:"お問い合わせ",privacy:"プライバシーポリシー"};
+function crumb(items){const all=[["エコアズ総合案内","https://ecoaz.jp/"],["クマーナ情報室","#top"],...items];
+$("#crumb").innerHTML=all.map(([t,u],i)=>i===all.length-1?`<span aria-current="page">${t}</span>`:`<a href="${u}"${u.startsWith("http")?' target="_blank" rel="noopener"':""}>${t}</a> <span aria-hidden="true">›</span>`).join(" ")}
+function route(){
+const h=location.hash.slice(1);let a;
+if(h.startsWith("a-")&&(a=A.find(x=>x.id===h.slice(2)))){detail(a);crumb([[CAT[a.cat][0],"#list-"+a.cat],[a.title]])}
+else if(h.startsWith("list-")&&CAT[h.slice(5)]){list(h.slice(5));crumb([[CAT[h.slice(5)][0]]])}
+else if(PAGES[h]){PAGES[h]();crumb([[PNAME[h]]])}
+else{home();crumb([])}
+const cur="#"+(a?"list-"+a.cat:h||"top");
+document.querySelectorAll("#nav a").forEach(n=>n.toggleAttribute("aria-current",n.getAttribute("href")===cur));
+scrollTo(0,0);
+}
+addEventListener("hashchange",route);route();
+addEventListener("claude:export",e=>e.detail.setRows("#main",A.map(a=>({分類:CAT[a.cat][0],日付:a.date,題名:a.title,要点:a.lead,今すぐやること:a.now.join(" / ")}))));
+}
+</script>
 </body>
 </html>
