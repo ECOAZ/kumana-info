@@ -72,6 +72,7 @@ dl.g dt{font-weight:700;margin-top:16px;font-family:"M PLUS Rounded 1c",sans-ser
 .mon{margin-top:24px}.mon h2{font-size:20px;margin-bottom:8px}.mon ul{padding-left:1.2em}
 .sample{font-size:13px;color:var(--sub);margin-top:8px}
 @media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero svg,.heroimg{max-width:520px;margin:0 auto}}
+.page table.t,.art table.t,table.t{border-collapse:collapse;width:100%;margin:12px 0;font-size:.95em}table.t th,table.t td{border:1px solid #cfd8e3;padding:6px 8px;text-align:left;vertical-align:top}table.t th{background:#eef3f9}
 </style>
 </head>
 <body>
@@ -107,6 +108,26 @@ const CAT={security:["セキュリティ",""],pc:["PCトラブル対処法","pc"
 const LV={urgent:["緊急","urgent"],warn:["注意","warn"],info:["お知らせ",""]};
 const WARN=`<div class="note"><b>大事なデータがあるときは</b>：コマンドを使う前に、データを取り出すことを先に考えてください。BitLockerの回復キー（48桁）も手元に用意します。ほかの端末で aka.ms/myrecoverykey を開くと確認できます。異音がする、動作が以前から極端に遅かったときは、電源を入れ直さずにご相談ください。</div>`;
 const A=[
+{id:"old-iphone-bank",cat:"security",lv:"urgent",date:"2026-12-23",for:"会社・個人向け",
+title:"「iPhoneだから安全」ではありません。古いiOSでは銀行アプリが使えなくなります",
+lead:"古いiOSのiPhoneで、銀行アプリから勝手に送金される被害が報じられています。12月23日から、三井住友銀行をはじめ大手銀行が、iOS 18未満のiPhoneでアプリを順に使えなくしていきます。",
+now:["「設定」→「一般」→「情報」でiOSの版を確かめ、最新に更新する（りそな・ゆうちょは iOS 18.7.7以上が目安）","銀行アプリは、画面に出た更新の表示やメール・SMSのリンクからではなく、App Storeを自分で開いて最新版に更新する","1日の送金限度額を、ふだん使う分まで下げておく。iOS 18にできない古いiPhone（iPhone 8・iPhone Xなど）は銀行に使わない"],
+body:`<h2>何が起きているか</h2><p>報道によると、11月下旬から12月中旬にかけて、三井住友銀行アプリが勝手に操作され、数百万円が送金される被害が少なくとも3件ありました。1日の送金限度額を勝手に引き上げられたり、カードローンで借り入れまでされた例もあります。被害にあった端末は古いiPhoneで、iOS 16だったと報じられた例が複数あります。どうやって送金されたのか、原因はまだ公表されていません。</p>
+<h2>銀行ごとの対応（12月23日時点）</h2>
+<table class="t"><tr><th>銀行</th><th>いつから</th><th>内容</th></tr>
+<tr><td>三井住友銀行</td><td>12月23日から順次</td><td>iOS 18未満はアプリの対象外（これまでは15.2以上）</td></tr>
+<tr><td>三菱UFJ銀行</td><td>12月23日から順次（報道）</td><td>iOS 18未満では振込など一部の取引ができなくなる。2027年1月中にアプリでも使えなくなる予定</td></tr>
+<tr><td>ドコモSMTBネット銀行</td><td>12月24日から順次（報道）</td><td>iOS 18未満はアプリが使えなくなる</td></tr>
+<tr><td>みずほ銀行</td><td>12月25日以降</td><td>iOS 18未満はアプリの対応を終了。ブラウザ版のみずほダイレクトは使える</td></tr>
+<tr><td>りそなグループ（りそな・埼玉りそな・関西みらい・みなと）</td><td>12月28日 7時から</td><td>iOS 18.7.7以上が必要。18.7.6以下はアプリが使えない</td></tr>
+<tr><td>ゆうちょ銀行</td><td>停止日の発表なし</td><td>iOS 18.7.7以上（使える最新版）への更新を呼びかけ</td></tr>
+</table>
+<p>ほかの銀行や決済アプリでも、古いOSへの対応をやめる動きが続いています。お使いのアプリのお知らせを確かめてください。</p>
+<div class="note">三井住友銀行でSMBCセーフティパスを登録したiPhoneをiOS 18以上にできない場合、ブラウザからのログインもできなくなります。窓口か、条件を満たす別のスマホからセーフティパスを解除する必要があります。</div>
+<p>三井住友銀行は、古いiOSの弱点を狙った乗っ取りの情報を以前から警察などから得て検討していた対応で、今回の報道を受けたものではないと説明しています。</p>
+<h2>ほかの呼びかけ</h2><p>三菱UFJ銀行と全国銀行協会は、スマホが不正なプログラムに感染する手口に注意するよう呼びかけています。iPhoneでも、SNSや動画サイトで広告を表示したり押したりしたときに、感染する可能性が報告されているとしています。</p>
+<h2>大事な点</h2><p>iPhoneでも、更新が止まった古いiOSは弱点がふさがれないままです。お金を扱うアプリは、最新のiOSで使いましょう。身に覚えのない出金や限度額の変更があれば、そのスマホでネットバンキングを使うのをやめ、すぐ銀行に連絡してください。三井住友銀行の不正出金の窓口は 0120-322-775（平日9〜17時、12月31日〜1月3日を除く）、それ以外の時間は 0120-956-999 です。</p>`,
+src:[["三井住友銀行 公式のお知らせ（2026/12/21）","https://www.smbc.co.jp/kojin/spaplli/directapp/news/support/20261221.html"],["みずほ銀行 公式のお知らせ","https://www.mizuhobank.co.jp/oshirase/direct_app_ios.html"],["りそな銀行 公式のお知らせ","https://www.resonabank.co.jp/kojin/gochui/detail/261222/"],["ゆうちょ銀行 公式のお知らせ（2026/12/22）","https://www.jp-bank.japanpost.jp/news/2026/news_id002564.html"],["全国銀行協会","https://www.zenginkyo.or.jp/topic/detail/nid/22236/"],["三井住友銀行 不正出金の連絡先","https://www.smbc.co.jp/security/attention/index6.html"],["ITmedia NEWS（2026/12/21、銀行の説明）","https://www.itmedia.co.jp/news/article/2612/21/2000004254/"],["ITmedia NEWS（2026/12/23、報道）","https://www.itmedia.co.jp/news/article/2612/23/2000004331/"],["piyolog（2026/12/21、報道のまとめ）","https://piyolog.hatenadiary.jp/entry/2026/12/21/160920"]]},
 {id:"sbs-no-fix",cat:"security",lv:"urgent",date:"2026-12-19",for:"会社向け",
 title:"古いSBS 2008/2011には修正プログラムが出ません",
 lead:"最近見つかったIIS・Exchangeの悪用中の弱点でも、SBSは調査の対象外です。対象外は安全という意味ではありません。",
