@@ -111,6 +111,18 @@ const CAT={security:["セキュリティ",""],pc:["PCトラブル対処法","pc"
 const LV={urgent:["緊急","urgent"],warn:["注意","warn"],info:["お知らせ",""]};
 const WARN=`<div class="note"><b>大事なデータがあるときは</b>：コマンドを使う前に、データを取り出すことを先に考えてください。BitLockerの回復キー（48桁）も手元に用意します。ほかの端末で aka.ms/myrecoverykey を開くと確認できます。異音がする、動作が以前から極端に遅かったときは、電源を入れ直さずにご相談ください。</div>`;
 const A=[
+{id:"eos-devices-ai",cat:"security",lv:"warn",date:"2026-12-23",for:"会社・個人向け",
+title:"AIで攻撃が速くなっています。更新が止まった機器は、どのOSでも危険です",
+lead:"修正が出てから悪用されるまでの時間が、AIで短くなっていると各国の機関やセキュリティ会社が報告しています。特に危ないのは、OSの種類よりも「更新が届かなくなった機器」です。",
+now:["家や会社のパソコン・スマホ・ルーターを書き出し、それぞれ更新が今も届いているか確かめる","更新が届く機器は、自動更新をオンにし、出た更新はなるべく早く入れる","更新が止まった機器は、ネットから外すか買い替える。すぐにできなければ、お金や仕事の大事な情報を扱わない"],
+body:`<h2>確認できている事実</h2>
+<ul><li><b>修正から攻撃までが短くなっている</b>：Googleの脅威情報チーム（GTIG）は2026年11月16日、修正前と修正後のプログラムをAIで見比べて弱点を探し、攻撃の手順まで自動で作って実行する仕組みを、攻撃者が使っていたと報告しました。人の手を介さずに動いていたのは、確認できた中で初めてとしています。弱点の公表から1日以内に攻撃の手順が作られた例も挙げています。</li>
+<li><b>修正されていない機器への攻撃が増える</b>：英国の国家サイバーセキュリティセンター（NCSC）は、2027年までにAIが既知の弱点を突く攻撃を助け、修正が当たっていない機器への攻撃がほぼ確実に増えると評価しています。対策が追いつく機器と、取り残される機器の差が広がるとも見ています。</li>
+<li><b>サポートが終わった機器が狙われている</b>：米国のCISA・FBIと英国のNCSCは2026年2月、サポートが終わったルーターやファイアウォールなどが実際に悪用されているとして、早めの置き換えを呼びかけました。サポート終了とは、メーカーがセキュリティ更新を出さなくなった状態のことです。</li>
+<li><b>古いiPhoneも</b>：Kasperskyは12月21日、古いiOSのiPhoneを、Webページを表示させるだけで感染させる攻撃を発表しました（<a href="#a-old-iphone-bank">古いiPhoneと銀行アプリの記事</a>）。</li></ul>
+<h2>エコアズの見方</h2><p>ここからは事実ではなく、私たちの見通しです。AIで弱点探しが速くなれば、iPhoneに限らず、Android、Windows、Macでも、更新が止まった機器から先に狙われると考えています。例えば、サポートが終わったWindows 10（延長のセキュリティ更新に入っていないもの）、OSの更新が来なくなった古いスマホ、古いWi-Fiルーターや古いSBSサーバーなどです。「まだ動くから」と使い続けている機器ほど、見直す時期です。</p>
+<h2>更新が届いているかの確かめ方</h2><ul><li>Windows：「設定」→「Windows Update」で、更新の確認ができ、最近入った更新があるか</li><li>iPhone：「設定」→「一般」→「ソフトウェアアップデート」</li><li>Android：「設定」→「システム」→「システム アップデート」（機種で名前が違います）</li><li>ルーター：メーカーのサイトで、機種の名前と「サポート終了」を調べる</li></ul>`,
+src:[["Google Threat Intelligence Group（2026/11/16、英語）","https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold"],["英国NCSC「Impact of AI on cyber threat from now to 2027」（英語）","https://www.ncsc.gov.uk/report/impact-ai-cyber-threat-now-2027"],["CISA・FBI・英国NCSC「サポート終了エッジ機器の攻撃対象の削減」（2026/2/5、英語PDF）","https://www.ic3.gov/CSA/2026/260205.pdf"],["Kaspersky 発表（2026/12/21、英語）","https://www.kaspersky.com/about/press-releases/kaspersky-uncovers-iphone-attacks-using-coruna-and-darksword-to-steal-cryptocurrency-and-hijack-instagram-and-telegram-accounts"],["Microsoft 製品のサポート期間（ライフサイクル）","https://learn.microsoft.com/ja-jp/lifecycle/"]]},
 {id:"old-iphone-bank",cat:"security",lv:"urgent",date:"2026-12-23",for:"会社・個人向け",
 title:"「iPhoneだから安全」ではありません。古いiOSでは銀行アプリが使えなくなります",
 lead:"古いiOSのiPhoneで、銀行アプリから勝手に送金される被害が報じられています。12月23日から、三井住友銀行をはじめ大手銀行が、iOS 18未満のiPhoneでアプリを順に使えなくしていきます。",
