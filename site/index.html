@@ -73,6 +73,7 @@ dl.g dt{font-weight:700;margin-top:16px;font-family:"M PLUS Rounded 1c",sans-ser
 .mon{margin-top:24px}.mon h2{font-size:20px;margin-bottom:8px}.mon ul{padding-left:1.2em}
 .sample{font-size:13px;color:var(--sub);margin-top:8px}
 @media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero svg,.heroimg{max-width:520px;margin:0 auto}}
+.page table.t,.art table.t,table.t{border-collapse:collapse;width:100%;margin:12px 0;font-size:.95em}table.t th,table.t td{border:1px solid #cfd8e3;padding:6px 8px;text-align:left;vertical-align:top}table.t th{background:#eef3f9}
 </style>
 </head>
 <body>
@@ -111,34 +112,24 @@ const LV={urgent:["緊急","urgent"],warn:["注意","warn"],info:["お知らせ"
 const WARN=`<div class="note"><b>大事なデータがあるときは</b>：コマンドを使う前に、データを取り出すことを先に考えてください。BitLockerの回復キー（48桁）も手元に用意します。ほかの端末で aka.ms/myrecoverykey を開くと確認できます。異音がする、動作が以前から極端に遅かったときは、電源を入れ直さずにご相談ください。</div>`;
 const A=[
 {id:"old-iphone-bank",cat:"security",lv:"urgent",date:"2026-12-23",for:"会社・個人向け",
-title:"「iPhoneだから安全」ではありません。古いiOSのまま銀行アプリを使わないで",
-lead:"古いiOSのiPhoneで、銀行アプリから勝手に送金される被害が報じられています。三井住友銀行は12月23日から、iOS 18未満のiPhoneをアプリの対象外にしました。",
-now:["「設定」→「一般」→「情報」でiOSの版を確かめ、最新に更新する","銀行アプリをApp Storeから最新版に更新する。更新を促すメールやSMSのリンクは押さない","1日の送金限度額を、ふだん使う分まで下げておく。iOS 18にできない古いiPhoneは銀行に使わない"],
+title:"「iPhoneだから安全」ではありません。古いiOSでは銀行アプリが使えなくなります",
+lead:"古いiOSのiPhoneで、銀行アプリから勝手に送金される被害が報じられています。12月23日から、三井住友銀行をはじめ大手銀行が次々にiOS 18未満のiPhoneをアプリの対象外にしています。",
+now:["「設定」→「一般」→「情報」でiOSの版を確かめ、最新に更新する（りそな・ゆうちょは iOS 18.7.7以上が目安）","銀行アプリをApp Storeから最新版に更新する。更新を促すメールやSMSのリンクは押さない","1日の送金限度額を、ふだん使う分まで下げておく。iOS 18にできない古いiPhone（iPhone 8・iPhone Xなど）は銀行に使わない"],
 body:`<h2>何が起きているか</h2><p>報道によると、11月下旬から12月中旬にかけて、三井住友銀行アプリが勝手に操作され、数百万円が送金される被害が少なくとも3件ありました。1日の送金限度額を勝手に引き上げられたり、カードローンで借り入れまでされた例もあります。被害にあった端末は、iOS 16のiPhoneと報じられています。どうやって乗っ取られたかは、まだ分かっていません。</p>
-<h2>銀行の対応</h2><p>三井住友銀行は12月21日、アプリが使えるiOSを「15.2以上」から「18以上」に引き上げ、12月23日から順に適用すると発表しました。セキュリティのため、今後も対象を引き上げていくとしています。</p>
-<div class="note">SMBCセーフティパスを登録したiPhoneをiOS 18以上にできない場合、ブラウザからのログインもできなくなります。窓口などでセーフティパスの解除が必要です。</div>
-<h2>ほかの銀行でも</h2><p>三菱UFJ銀行と全国銀行協会も、スマホが不正なプログラムに感染する手口に注意するよう呼びかけています。iPhoneでも、SNSや動画サイトの広告から感染する例があるとしています。ほかの銀行でも、古いOSへの対応をやめる動きが報じられています。</p>
+<h2>銀行ごとの対応（12月23日時点）</h2>
+<table class="t"><tr><th>銀行</th><th>いつから</th><th>内容</th></tr>
+<tr><td>三井住友銀行</td><td>12月23日から順次</td><td>iOS 18未満はアプリの対象外</td></tr>
+<tr><td>三菱UFJ銀行</td><td>12月23日から順次（報道）</td><td>iOS 18未満では振込など一部の取引ができなくなる。2027年1月中にアプリでも使えなくなる予定</td></tr>
+<tr><td>ドコモSMTBネット銀行</td><td>12月24日から順次（報道）</td><td>iOS 18未満はアプリが使えなくなる</td></tr>
+<tr><td>みずほ銀行</td><td>12月25日以降</td><td>iOS 18未満はアプリの対応を終了。ブラウザ版のみずほダイレクトは使える</td></tr>
+<tr><td>りそなグループ（りそな・埼玉りそな・関西みらい・みなと）</td><td>12月28日 7時から</td><td>iOS 18.7.7以上が必要。18.7.6以下はアプリが使えない</td></tr>
+<tr><td>ゆうちょ銀行</td><td>停止日の発表なし</td><td>iOS 18.7.7以上（使える最新版）への更新を呼びかけ</td></tr>
+</table>
+<p>ほかの銀行や決済アプリでも、古いOSへの対応をやめる動きが続いています。お使いのアプリのお知らせを確かめてください。</p>
+<div class="note">三井住友銀行でSMBCセーフティパスを登録したiPhoneをiOS 18以上にできない場合、ブラウザからのログインもできなくなります。窓口などでセーフティパスの解除が必要です。</div>
+<h2>ほかの呼びかけ</h2><p>三菱UFJ銀行と全国銀行協会は、スマホが不正なプログラムに感染する手口に注意するよう呼びかけています。iPhoneでも、SNSや動画サイトの広告から感染する例があるとしています。</p>
 <h2>大事な点</h2><p>iPhoneでも、更新が止まった古いiOSは弱点がふさがれないままです。お金を扱うアプリは、最新のiOSで使いましょう。身に覚えのない出金や限度額の変更があれば、すぐ銀行に連絡してください。</p>`,
-src:[["三井住友銀行 公式のお知らせ（2026/12/21）","https://www.smbc.co.jp/kojin/spaplli/directapp/news/support/20261221.html"],["piyolog（2026/12/21、報道のまとめ）","https://piyolog.hatenadiary.jp/entry/2026/12/21/160920"],["日経クロステック（報道）","https://xtech.nikkei.com/atcl/nxt/news/24/03515/"]]},
-{id:"legacy-bios-end",cat:"pc",lv:"info",date:"2026-12-22",for:"会社・個人向け",
-title:"次のWindows 11・Windows Serverは古い「BIOS」では起動できなくなります",
-lead:"Microsoftが、次の版から起動の方式を「UEFI」だけにすると発表しました。今お使いの版はこれまでどおり使え、更新も続きます。",
-now:["Windowsキー＋Rで「msinfo32」と入力し、「BIOS モード」が「UEFI」か「レガシ」かを確かめる","「レガシ」と出たパソコン・サーバーを書き出しておき、買い替えや移行の計画に入れる","パソコンの設定画面（BIOS）で起動方式を自分で切り替えない。ディスクの形式によっては起動しなくなるため、切り替える前にバックアップを取ってご相談を"],
-body:`<h2>何が決まったか</h2><p>Microsoftは2026年12月12日、次のWindows 11と次のWindows Serverで、古い起動方式「レガシBIOS」での起動をやめると発表しました（KB5143468）。セキュアブートなど、新しい安全の仕組みを使うためです。</p>
-<h2>いつから</h2><ul><li>2027年1月：試験版（Insider Preview）がUEFIだけになり、レガシBIOSの機器には新しい版が届かなくなります</li><li>次の版（報道では2027年後半の「27H2」）から：レガシBIOSの機器には入れられず、アップグレードもできません</li></ul>
-<h2>今のパソコンはどうなるか</h2><p>今お使いの版は影響を受けません。サポート期間のあいだは、セキュリティ更新も続きます。ただ、その版のサポートが終わる前に、UEFIで起動する機器に移る必要があります。</p>
-<h2>どんな機器が当てはまるか</h2><p>Windows 11はもともとUEFIが条件なので、ほとんどのパソコンは関係ありません。古いパソコンに入れたWindows 11や、古いサーバー、仮想マシン（Hyper-Vの第1世代）が「レガシ」で動いていることがあります。仮想マシンは、Hyper-Vマネージャーで「世代」を確かめられます。</p>
-<h2>移るときの注意</h2><p>UEFIに対応した機器なら、設定を切り替えて移れることが多いとされています。ただし、ディスクの形式（MBR）のまま切り替えるとWindowsが起動しなくなります。Microsoftは、移行の道具と手順を次の版が出る前に公開するとしています。手順が出るまでは、あわてて切り替えないでください。</p>`,
-src:[["Microsoft サポート KB5143468（2026/12/12）","https://support.microsoft.com/en-us/servicing/os/windows/docs/2026/12/kb5143468-legacy-bios-boot-support-removal-from-future-windows-releases"],["窓の杜（2026/12/15、報道）","https://forest.watch.impress.co.jp/docs/news/2164852.html"]]},
-{id:"nenmatsu-2026",cat:"security",lv:"warn",date:"2026-12-21",for:"会社向け",
-title:"年末年始の休みの前に、会社で確かめておきたいこと",
-lead:"国の国家サイバー統括室（NCO）とIPAが、年末年始のセキュリティ対策を呼びかけています。休みに入ってからでは間に合わないことを、今のうちに。",
-now:["休み中に何かあったときの連絡先（委託先も含む）と電話番号が最新か確かめる","休み明けは、持ち帰ったパソコンやUSBメモリをすぐ社内のネットにつながず、更新とウイルス検査を先にする","使っていない公開サーバーは、休みの間だけでも電源を切ることを考える"],
-body:`<h2>呼びかけの内容</h2><p>国家サイバー統括室（NCO）とIPAが、2026年12月17日に「年末年始におけるセキュリティ対策について」を公開しました。報道によると、主な点は次のとおりです。</p>
-<ul><li>パソコンや外部の記録媒体を社内のネットにつなぐときのルールを確かめ、守る</li><li>インターネットに公開している機器の対策を早めに判断する。間に合わなければ、使っていないサーバーの電源を切るなどの一時停止も選択肢にする</li><li>委託先を含めた緊急時の連絡の流れと、担当者の電話番号を最新にしておく</li></ul>
-<h2>休み中に弱点が公表されたときのために</h2><ul><li>更新を入れる、システムを止める、の判断を誰がするか決めておく</li><li>社内の機器を洗い出し、サポートが切れたもの（古いSBSサーバーなど）を把握しておく</li></ul>
-<h2>相談窓口の休み</h2><p>IPAの一部の相談窓口は、2026年12月29日から2027年1月3日まで休みになります。</p>`,
-src:[["国家サイバー統括室（NCO）発表資料（PDF）","https://www.cyber.go.jp/pdf/press/261217_nenmatsunenshi.pdf"],["＠IT（2026/12/19、報道）","https://atmarkit.itmedia.co.jp/ait/articles/2612/19/news004.html"]]},
+src:[["三井住友銀行 公式のお知らせ（2026/12/21）","https://www.smbc.co.jp/kojin/spaplli/directapp/news/support/20261221.html"],["みずほ銀行 公式のお知らせ","https://www.mizuhobank.co.jp/oshirase/direct_app_ios.html"],["りそな銀行 公式のお知らせ","https://www.resonabank.co.jp/kojin/gochui/detail/261222/"],["ゆうちょ銀行 公式のお知らせ（2026/12/22）","https://www.jp-bank.japanpost.jp/news/2026/news_id002564.html"],["全国銀行協会","https://www.zenginkyo.or.jp/topic/detail/nid/22236/"],["ITmedia NEWS（2026/12/23、報道）","https://www.itmedia.co.jp/news/article/2612/23/2000004331/"],["piyolog（2026/12/21、報道のまとめ）","https://piyolog.hatenadiary.jp/entry/2026/12/21/160920"]]},
 {id:"onamae-conoha",cat:"security",lv:"warn",date:"2026-12-23",for:"会社向け",
 title:"お名前.com・ConoHa WINGのレンタルサーバーに不正アクセス、再開後の確認を",
 lead:"GMOインターネットのレンタルサーバー2つで不正アクセスがあり、全サーバーが止まりました。12月20日に再開しましたが、ホームページは12日朝より前の状態に戻っている可能性があります。",
