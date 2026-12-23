@@ -125,16 +125,17 @@ body:`<h2>1. Windowsの版を確かめる</h2><p>Windowsキー＋Rを押して�
 <h2>自分では分からないときは</h2><p>画面の見方が分からない、表示の意味が分からない、というときは無理をせず、<b>ご家族や詳しい方、専門の業者</b>に見てもらってください。点検は一度で済みます。年末に帰省したご家族と一緒に確かめるのもおすすめです。</p><p>古い機器が見つかっても、あわてて電源を切ったり設定を変えたりする前に、何がつながっているかを書き出してご相談ください。</p>`,
 src:[["Microsoft：Windows 10・8.1・7 のサポート終了（英語）","https://www.microsoft.com/en-us/windows/windows-10-specifications"],["Microsoft：Windows 10 の延長セキュリティ更新（ESU）（英語）","https://www.microsoft.com/en-us/windows/extended-security-updates"],["総務省：無線LAN（Wi-Fi）の安全な利用について","https://www.soumu.go.jp/main_sosiki/cybersecurity/wi-fi/index.html"],["福岡県警察 F-CSNET通信（2026年3月、古いルーターの悪用）","https://www.police.pref.fukuoka.jp/data/open/cnt/3/22691/1/fcsnet131.pdf"],["IPA：デジタル複合機のセキュリティに関する調査報告書（2014年）","https://www.ipa.go.jp/security/fy24/reports/mfp/documents/20140609report.pdf"]]},
 {id:"eos-devices-ai",cat:"security",lv:"warn",date:"2026-12-23",for:"会社・個人向け",
-title:"AIで攻撃が速くなっています。更新が止まった機器は、どのOSでも危険です",
-lead:"修正が出てから悪用されるまでの時間が、AIで短くなっていると各国の機関やセキュリティ会社が報告しています。特に危ないのは、OSの種類よりも「更新が届かなくなった機器」です。",
+title:"AIで攻撃が速くなっています。更新が止まった機器は、どのOSでも注意が必要です",
+lead:"修正が出てから悪用されるまでの時間が、AIで短くなっていると英国の公的機関やGoogleが報告しています。特に危ないのは、OSの種類よりも「更新が届かなくなった機器」です。",
 now:["家や会社のパソコン・スマホ・ルーターを書き出し、それぞれ更新が今も届いているか確かめる","更新が届く機器は、自動更新をオンにし、出た更新はなるべく早く入れる","更新が止まった機器は、ネットから外すか買い替える。すぐにできなければ、お金や仕事の大事な情報を扱わない"],
 body:`<h2>確認できている事実</h2>
-<ul><li><b>修正から攻撃までが短くなっている</b>：Googleの脅威情報チーム（GTIG）は2026年11月16日、修正前と修正後のプログラムをAIで見比べて弱点を探し、攻撃の手順まで自動で作って実行する仕組みを、攻撃者が使っていたと報告しました。人の手を介さずに動いていたのは、確認できた中で初めてとしています。弱点の公表から1日以内に攻撃の手順が作られた例も挙げています。</li>
-<li><b>修正されていない機器への攻撃が増える</b>：英国の国家サイバーセキュリティセンター（NCSC）は、2027年までにAIが既知の弱点を突く攻撃を助け、修正が当たっていない機器への攻撃がほぼ確実に増えると評価しています。対策が追いつく機器と、取り残される機器の差が広がるとも見ています。</li>
+<ul><li><b>修正から攻撃までが短くなっている</b>：Googleの脅威情報チーム（GTIG）は2026年11月16日、修正前と修正後のプログラムをAIで見比べて弱点を探し、攻撃の手順まで自動で作って実行する仕組みを、攻撃者が使っていたと報告しました。人の手を介さずに動いていたのは、確認できた中で初めてとしています。セキュリティの研究者がAIを使い、弱点の公表から1日以内に攻撃の手順を作れることを確かめた例も挙げています。</li>
+<li><b>修正されていない機器への攻撃が増える</b>：英国の国家サイバーセキュリティセンター（NCSC）は2025年5月の報告で、2027年までにAIが既知の弱点を突く攻撃を助け、修正が当たっていない機器への攻撃がほぼ確実に増えると評価しています。対策が追いつく機器と、取り残される機器の差が広がるとも見ています。</li>
 <li><b>サポートが終わった機器が狙われている</b>：米国のCISA・FBIと英国のNCSCは2026年2月、サポートが終わったルーターやファイアウォールなどが実際に悪用されているとして、早めの置き換えを呼びかけました。サポート終了とは、メーカーがセキュリティ更新を出さなくなった状態のことです。</li>
 <li><b>古いiPhoneも</b>：Kasperskyは12月21日、古いiOSのiPhoneを、Webページを表示させるだけで感染させる攻撃を発表しました（<a href="#a-old-iphone-bank">古いiPhoneと銀行アプリの記事</a>）。</li></ul>
 <h2>エコアズの見方</h2><p>ここからは事実ではなく、私たちの見通しです。AIで弱点探しが速くなれば、iPhoneに限らず、Android、Windows、Macでも、更新が止まった機器から先に狙われると考えています。例えば、サポートが終わったWindows 10（延長のセキュリティ更新に入っていないもの）、OSの更新が来なくなった古いスマホ、古いWi-Fiルーターや古いSBSサーバーなどです。「まだ動くから」と使い続けている機器ほど、見直す時期です。</p>
-<h2>更新が届いているかの確かめ方</h2><ul><li>Windows：「設定」→「Windows Update」で、更新の確認ができ、最近入った更新があるか</li><li>iPhone：「設定」→「一般」→「ソフトウェアアップデート」</li><li>Android：「設定」→「システム」→「システム アップデート」（機種で名前が違います）</li><li>ルーター：メーカーのサイトで、機種の名前と「サポート終了」を調べる</li></ul>`,
+<h2>更新が届いているかの確かめ方</h2><ul><li>Windows：「設定」→「Windows Update」で、更新の確認ができ、最近入った更新があるか</li><li>iPhone：「設定」→「一般」→「ソフトウェアアップデート」</li><li>Android：「設定」→「システム」→「システム アップデート」（機種で名前が違います）</li><li>ルーター：メーカーのサイトで、機種の名前と「サポート終了」を調べる</li></ul>
+<h2>最後に</h2><blockquote class="note">パソコンのサポートを続けてきた私の実感でも、今の攻撃の勢いは、これまでと比べてとても速いと感じています。これは私の見通しで、外れるかもしれません。それでも、備えておくことで被害にあう方が一人でも減ればと思い、お伝えします。家の戸締まりと同じように、パソコンやスマホの鍵もしっかり閉めて、新しい年をお迎えください。（エコアズ代表）</blockquote>`,
 src:[["Google Threat Intelligence Group（2026/11/16、英語）","https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold"],["英国NCSC「Impact of AI on cyber threat from now to 2027」（英語）","https://www.ncsc.gov.uk/report/impact-ai-cyber-threat-now-2027"],["CISA・FBI・英国NCSC「サポート終了エッジ機器の攻撃対象の削減」（2026/2/5、英語PDF）","https://www.ic3.gov/CSA/2026/260205.pdf"],["Kaspersky 発表（2026/12/21、英語）","https://www.kaspersky.com/about/press-releases/kaspersky-uncovers-iphone-attacks-using-coruna-and-darksword-to-steal-cryptocurrency-and-hijack-instagram-and-telegram-accounts"],["Microsoft 製品のサポート期間（ライフサイクル）","https://learn.microsoft.com/ja-jp/lifecycle/"]]},
 {id:"old-iphone-bank",cat:"security",lv:"urgent",date:"2026-12-23",for:"会社・個人向け",
 title:"「iPhoneだから安全」ではありません。古いiOSでは銀行アプリが使えなくなります",
